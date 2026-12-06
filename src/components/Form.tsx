@@ -30,7 +30,7 @@ export const Form = ({ label, icon: Icon, name, error }: FormProps) => {
         ) : undefined}
       </label>
       <div
-        className="flex items-center bg-gray-50 rounded-[0.3125rem] gap-1 py-1 px-2 cursor-text ring-2 ring-inset ring-transparent hover:ring-green-400 has-focus-visible:ring-green-400 transition-shadow has-aria-invalid:ring-orange-400"
+        className="flex items-center bg-gray-50 rounded-[0.3125rem] gap-1 py-0.75 px-[1.0625rem] md:py-1 md:px-2 cursor-text ring-2 ring-inset ring-transparent hover:ring-green-400 has-focus-visible:ring-green-400 transition-shadow has-aria-invalid:ring-orange-400"
         onClick={handleImageClick}
       >
         <Icon />

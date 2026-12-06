@@ -1,8 +1,10 @@
 import Logo from "./assets/images/logo.svg?react";
 import { Form } from "./components/Form";
 import Dollar from "./assets/images/icon-dollar.svg?react";
+import Person from "./assets/images/icon-person.svg?react";
 import { TipButton } from "./components/TipButton";
 import { NumericFormat } from "react-number-format";
+import { TipCard } from "./components/TipCard";
 
 const App = () => {
   return (
@@ -10,8 +12,8 @@ const App = () => {
       <footer className="pt-6.25 flex justify-center">
         <Logo aria-label="Splitter" role="image" />
       </footer>
-      <main className="bg-white rounded-t-[1.5625rem] flex-1">
-        <form className="py-4 px-3 flex flex-col gap-4 items-center">
+      <main className="bg-white rounded-t-[1.5625rem] flex-1 h-full flex">
+        <form className="py-4 px-3 flex flex-col gap-4 items-center flex-1">
           <div className="w-[calc(100%-1rem)] flex flex-col gap-4">
             <Form icon={Dollar} name="bill" label="Bill" />
             <fieldset>
@@ -31,7 +33,13 @@ const App = () => {
                 />
               </div>
             </fieldset>
+            <Form
+              icon={Person}
+              name="number-of-people"
+              label="Number of People"
+            />
           </div>
+          <TipCard tipAmount={0} total={0} />
         </form>
       </main>
     </div>
