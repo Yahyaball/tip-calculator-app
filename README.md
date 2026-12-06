@@ -43,8 +43,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [github.com/Yahyaball/tip-calculator-app](https://github.com/Yahyaball/tip-calculator-app)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: https://github.com/Yahyaball/tip-calculator-app
+- Live Site URL: https://yahyaball.github.io/tip-calculator-app/
 
 ## My process
 
