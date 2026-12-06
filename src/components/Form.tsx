@@ -11,6 +11,7 @@ interface FormProps {
   float?: boolean;
   onChange: (value: number | undefined) => void;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
+  inputMode?: "decimal" | "numeric";
 }
 
 export const Form = ({
@@ -22,6 +23,7 @@ export const Form = ({
   onChange,
   onBlur,
   float = true,
+  inputMode = "decimal",
 }: FormProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -40,11 +42,9 @@ export const Form = ({
         className="preset-5 text-gray-500 flex justify-between"
       >
         {label}
-        {error ? (
-          <span className="text-orange-400" id={`${name}-error`}>
-            {error}
-          </span>
-        ) : undefined}
+        <span className="text-orange-400" role="alert" id={`${name}-error`}>
+          {error}
+        </span>
       </label>
       <div
         className="flex items-center bg-gray-50 rounded-[0.3125rem] gap-1 py-0.75 px-[1.0625rem] md:py-1 md:px-2 cursor-text ring-2 ring-inset ring-transparent hover:ring-green-400 has-focus-visible:ring-green-400 transition-shadow has-aria-invalid:ring-orange-400"
@@ -66,6 +66,7 @@ export const Form = ({
           allowNegative={false}
           decimalScale={float ? undefined : 0}
           value={value ?? ""}
+          inputMode={inputMode}
         />
       </div>
     </div>

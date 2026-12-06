@@ -14,17 +14,22 @@ import { useRef, useState } from "react";
 const App = () => {
   const [bill, setBill] = useState<number | undefined>(undefined);
   const [person, setPerson] = useState<number | undefined>(undefined);
-  const [tip, setTip] = useState<number | undefined>(0);
+  const [tip, setTip] = useState<number | undefined>(undefined);
   const [customTip, setCustomTip] = useState("");
   const [personError, setPersonError] = useState<string | undefined>(undefined);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleBlur = () => {
-    if (person === undefined || person === 0) {
+    if (person === 0) {
       setPersonError("Can't be zero");
     } else {
       setPersonError(undefined);
     }
+  };
+
+  const handlePersonChange = (value: number | undefined) => {
+    setPerson(value);
+    setPersonError(undefined);
   };
 
   const handleClick = (num: number) => {
@@ -47,12 +52,15 @@ const App = () => {
     setTip(undefined);
     setPerson(undefined);
     setCustomTip("");
+    setPersonError(undefined);
   };
 
   return (
     <div className="bg-gray-200 min-h-dvh flex flex-col gap-[2.5625rem] md:items-center md:justify-center-safe md:gap-[2.55375rem] lg:gap-[5.49125rem]">
-      <footer className="pt-6.25 flex justify-center md:pt-auto md:mt-[-0.9375rem] lg:-mt-4.75">
-        <Logo aria-label="Splitter" role="image" />
+      <footer className="pt-6.25 flex justify-center md:mt-[-0.9375rem] lg:-mt-4.75">
+        <h1>
+          <Logo aria-label="Splitter" role="image" />
+        </h1>
       </footer>
       <main className="bg-white rounded-t-[1.5625rem] max-md:flex-1 h-full flex md:w-76 md:min-h-100 py-4 px-3 md:px-10 md:py-6 md:rounded-[1.5625rem] md:shadow-[0_2rem_2.6875rem_0_#4fa6af35] lg:w-115 lg:min-h-60 md:h-auto lg:p-4">
         <form className="flex flex-col gap-4 items-center flex-1 md:gap-5 lg:flex-row">
@@ -102,11 +110,13 @@ const App = () => {
                 <NumericFormat
                   placeholder="Custom"
                   suffix="%"
-                  className="py-1 px-2 bg-gray-50 placeholder:text-gray-550 rounded-[0.3125rem] preset-3 text-center"
+                  className="py-1 px-2 bg-gray-50 placeholder:text-gray-550 rounded-[0.3125rem] preset-3 text-center ring-2 ring-transparent focus-visible:ring-green-400 outline-0"
                   onValueChange={handleChange}
                   getInputRef={inputRef}
                   value={customTip}
                   allowNegative={false}
+                  aria-label="Custom tip"
+                  inputMode="decimal"
                 />
               </div>
             </fieldset>
@@ -114,18 +124,19 @@ const App = () => {
               icon={Person}
               name="number-of-people"
               label="Number of People"
-              onChange={setPerson}
+              onChange={handlePersonChange}
               onBlur={handleBlur}
               error={personError}
               float={false}
               value={person}
+              inputMode="numeric"
             />
           </div>
           <TipCard
             tipAmount={tipAmount}
             total={total}
             onClick={handleReset}
-            disabled={!bill && !tip && !person}
+            disabled={!bill && !tip && !person && !personError}
           />
         </form>
       </main>
