@@ -50,13 +50,13 @@ const App = () => {
   };
 
   return (
-    <div className="bg-gray-200 min-h-dvh flex flex-col gap-[2.5625rem]">
-      <footer className="pt-6.25 flex justify-center">
+    <div className="bg-gray-200 min-h-dvh flex flex-col gap-[2.5625rem] md:items-center md:justify-center-safe md:gap-[2.55375rem] lg:gap-[5.49125rem]">
+      <footer className="pt-6.25 flex justify-center md:pt-auto md:mt-[-0.9375rem] lg:-mt-4.75">
         <Logo aria-label="Splitter" role="image" />
       </footer>
-      <main className="bg-white rounded-t-[1.5625rem] flex-1 h-full flex">
-        <form className="py-4 px-3 flex flex-col gap-4 items-center flex-1">
-          <div className="w-[calc(100%-1rem)] flex flex-col gap-4">
+      <main className="bg-white rounded-t-[1.5625rem] max-md:flex-1 h-full flex md:w-76 md:min-h-100 py-4 px-3 md:px-10 md:py-6 md:rounded-[1.5625rem] md:shadow-[0_2rem_2.6875rem_0_#4fa6af35] lg:w-115 lg:min-h-60 md:h-auto lg:p-4">
+        <form className="flex flex-col gap-4 items-center flex-1 md:gap-5 lg:flex-row">
+          <div className="w-[calc(100%-1rem)] flex flex-col gap-4 md:gap-3 md:w-full lg:gap-5">
             <Form
               icon={Dollar}
               name="bill"
@@ -68,7 +68,7 @@ const App = () => {
               <legend className="preset-5 text-gray-500 mb-1">
                 Select Tip %
               </legend>
-              <div className="grid grid-cols-2 grid-rows-3 gap-2">
+              <div className="grid grid-cols-2 grid-rows-3 gap-2 md:grid-cols-3 md:grid-rows-2">
                 <TipButton
                   onClick={() => handleClick(5)}
                   selected={tip === 5 && customTip === ""}
