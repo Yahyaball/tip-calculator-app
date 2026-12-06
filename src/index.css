@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Space Mono;
+  src: url("assets/fonts/SpaceMono-Bold.woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-600: #3d6666;
+  --color-gray-550: #547878;
+  --color-gray-500: #5e7a7d;
+  --color-gray-400: #7f9d9f;
+  --color-gray-300: #9ebbbd;
+  --color-gray-200: #c5e4e7;
+  --color-gray-50: #f3f9fa;
+  --color-green-900: #00474b;
+  --color-green-800: #0b5c61;
+  --color-green-750: #0d686d;
+  --color-green-400: #26c2ae;
+  --color-green-200: #9fe8df;
+  --color-orange-400: #e17052;
+  --font-space-mono: "Space Mono", monospace;
+  --spacing: 0.5rem;
+}
+
+@utility preset-1 {
+  @apply font-space-mono font-bold text-5xl/[4.4375rem] tracking-[-0.0625rem];
+}
+
+@utility preset-2 {
+  @apply font-space-mono font-bold text-[2rem]/[2.9375rem] tracking-[-0.041875rem];
+}
+
+@utility preset-3 {
+  @apply font-space-mono font-bold text-2xl/4.5;
+}
+
+@utility preset-4 {
+  @apply font-space-mono font-bold text-xl/3.75;
+}
+
+@utility preset-5 {
+  @apply font-space-mono font-bold leading-3;
+}
+
+@utility preset-6 {
+  @apply font-space-mono font-bold text-[0.8125rem]/[1.1875rem];
+}
