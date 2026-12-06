@@ -13,6 +13,7 @@ This is a solution to the [Tip calculator app challenge on Frontend Mentor](http
 
 - [Overview](#overview)
   - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
   - [Links](#links)
 - [My process](#my-process)
   - [Built with](#built-with)
@@ -31,6 +32,14 @@ Users should be able to:
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Calculate the correct tip and total cost of the bill per person
+
+### Screenshots
+
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
 ### Links
 
@@ -68,7 +77,7 @@ I set `--spacing: 0.5rem` in `@theme` expecting clearer numbers. What I actually
 
 #### 2. `min-h` is a floor, not a ceiling — and `md:` styles still apply at `lg`
 
-My card wouldn't stay at 480px. `min-h-60` was correct; the problem was `md:h-100` still winning at the `lg` breakpoint, because `md:` means *min-width* and never turns itself off:
+My card wouldn't stay at 480px. `min-h-60` was correct; the problem was `md:h-100` still winning at the `lg` breakpoint, because `md:` means _min-width_ and never turns itself off:
 
 ```html
 <!-- height: 800px at lg; min-height: 480px can't shrink it -->
@@ -140,13 +149,13 @@ Resetting `bill`/`person` while leaving `personError` behind left "Can't be zero
 
 **How I used it:**
 
-- **Concept explanations** — asking *why* rather than *how*: why `min-h` didn't cap the card, why `--spacing` doubled everything, why `onValueChange` fired during reset.
+- **Concept explanations** — asking _why_ rather than _how_: why `min-h` didn't cap the card, why `--spacing` doubled everything, why `onValueChange` fired during reset.
 - **Bug and accessibility audit** before deploy — caught the stuck Reset button, missing `aria-label`, unannounced error, missing `inputMode`, and the dead `pt-auto` class.
 - **Verification** — every claim checked against `bun run lint`, `bun run build`, or a grep of the compiled CSS rather than taken on assertion.
 
 **What worked:**
 
-- **One issue at a time.** Diagnose → fix → lint/build → next. The checkpoint after each change made the next instruction specific to *my* code.
+- **One issue at a time.** Diagnose → fix → lint/build → next. The checkpoint after each change made the next instruction specific to _my_ code.
 - **Reading generated CSS.** Several "Tailwind bug" suspicions were dead classes (`pt-auto`) or spacing multipliers — only visible in `dist/assets/*.css`.
 - **Being stopped from copy-pasting.** Writing each fix myself is why I can explain them now.
 
@@ -155,7 +164,7 @@ Resetting `bill`/`person` while leaving `personError` behind left "Can't be zero
 - Asking for full solutions early. The versions where I got a hint and wrote the code are the ones I still understand.
 - Skipping the audit "just this once" — the a11y issues were invisible until someone listed them systematically.
 
-**Rule of thumb I'd keep:** treat AI output as a *hypothesis*. `tsc`, `eslint`, a production build, and the browser's accessibility pane are the judges.
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. `tsc`, `eslint`, a production build, and the browser's accessibility pane are the judges.
 
 ## Author
 
